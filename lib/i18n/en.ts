@@ -35,10 +35,10 @@ export const en = {
     switchTo: "Español",
   },
   home: {
-    kicker: "Mexican artist and muralist · 1950–2022",
+    kicker: "Mexican painter and muralist · 1950–2022",
     title: "Rafael Cauduro",
     hook: "Making the passage of time visible.",
-    lead: "For more than fifty years he made painting a territory where memory clings to walls, skin and architecture. His work turned surface into testimony, and the trace into one of the deepest experiences of the human condition.",
+    lead: "Rafael Cauduro (Mexico City, 1950) spent more than four decades painting walls, train cars, façades and bodies marked by time. Working in mixed techniques, many of his own invention, as well as glass and bronze, he built surfaces that imitate damp, rust and wear: what he called an \"understandable lie\", paraphrasing Kundera. His public work includes murals in the Insurgentes Metro station (1990), the Supreme Court of Justice of the Nation (2009) and the Edificio Cauduro (2014).",
     quote: "“I paint lies.”",
     ctaVisita: "Visit the house",
     ctaObra: "See his work",
@@ -64,7 +64,7 @@ export const en = {
   casa: {
     title: "Casa Cauduro",
     intro:
-      "Casa Cauduro in Cuernavaca, Morelos, is the home where the maestro spent his last years and the workshop where he shaped many of his most iconic works.",
+      "Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael Cauduro spent his last years and the workshop where he worked on pieces such as the panels of the Condominio mural.",
     cta: "Book your visit",
   },
   visita: {

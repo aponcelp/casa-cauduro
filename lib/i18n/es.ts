@@ -35,10 +35,10 @@ export const es = {
     switchTo: "English",
   },
   home: {
-    kicker: "Artista y muralista mexicano · 1950–2022",
+    kicker: "Pintor y muralista mexicano · 1950–2022",
     title: "Rafael Cauduro",
     hook: "Haciendo visible el paso del tiempo.",
-    lead: "Durante más de cincuenta años hizo de la pintura un territorio donde la memoria permanece adherida a los muros, la piel y la arquitectura. Su obra trasformó la superficie en testimonio y el vestigio en una de las experiencias más profundas de la condición humana.",
+    lead: "Rafael Cauduro (Ciudad de México, 1950) pintó durante más de cuatro décadas muros, vagones, fachadas y cuerpos marcados por el tiempo. Con técnicas mixtas, muchas desarrolladas por él, además de vidrio y bronce, construyó superficies que imitan la humedad, el óxido y el desgaste: lo que él llamaba una \"mentira comprensible\", parafraseando a Kundera. Su obra pública incluye murales en el Metro Insurgentes (1990), la Suprema Corte de Justicia de la Nación (2009) y el Edificio Cauduro (2014).",
     quote: "«Yo pinto mentiras.»",
     ctaVisita: "Visita la casa",
     ctaObra: "Ver su obra",
@@ -64,13 +64,13 @@ export const es = {
   casa: {
     title: "Casa Cauduro",
     intro:
-      "La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde el maestro vivió sus últimos años y el taller donde dio forma a muchas de sus obras más emblemáticas.",
+      "La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael Cauduro vivió sus últimos años y el taller donde trabajó obras como los paneles del mural Condominio.",
     cta: "Agenda tu visita",
   },
   visita: {
     title: "Visita la Casa Cauduro",
     intro:
-      "Conoce el espacio donde Rafael Cauduro vivió y pintó, en Cuernavaca. Recorrido guiado por el estudio, los jardines y la casa del maestro.",
+      "Conoce el espacio donde Rafael Cauduro vivió y pintó, en Cuernavaca. Recorrido guiado por el estudio, los jardines y la casa.",
     embedMissing:
       "La agenda en línea estará disponible en breve. Mientras tanto, escríbenos por WhatsApp.",
     whatsapp: "Contáctanos por WhatsApp",
