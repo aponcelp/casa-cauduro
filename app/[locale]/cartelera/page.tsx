@@ -15,7 +15,7 @@ export default async function CarteleraPage({
   const shows = listDocs("cartelera", locale);
 
   return (
-    <PageShell locale={locale} path="/cartelera">
+    <PageShell locale={locale} path="/cartelera" active="cartelera">
       <h1 className="font-serif text-4xl sm:text-5xl">{t.cartelera.title}</h1>
       <p className="mt-4 max-w-2xl text-[#3f3b35]">{t.cartelera.intro}</p>
       <ul className="mt-12 grid gap-10 lg:grid-cols-2">

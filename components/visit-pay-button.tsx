@@ -17,7 +17,11 @@ export function VisitPayButton({
   const [pending, setPending] = useState(false);
 
   if (!configured) {
-    return <p className="mt-6 text-sm text-[#5c574f]">{disabledLabel}</p>;
+    return (
+      <p style={{ marginTop: 18, fontSize: 14, color: "rgba(33,29,25,.74)" }}>
+        {disabledLabel}
+      </p>
+    );
   }
 
   async function checkout() {
@@ -47,16 +51,20 @@ export function VisitPayButton({
   }
 
   return (
-    <div className="mt-6">
+    <div style={{ marginTop: 18 }}>
       <button
         type="button"
         onClick={checkout}
         disabled={pending}
-        className="border border-[#8c3b2a] bg-[#8c3b2a] px-5 py-3 text-xs tracking-[0.18em] uppercase text-[#e7e3dc] hover:bg-transparent hover:text-[#8c3b2a] disabled:opacity-50"
+        className="ce-pay"
       >
         {pending ? "…" : label}
       </button>
-      {error ? <p className="mt-2 text-sm text-[#8c3b2a]">{error}</p> : null}
+      {error ? (
+        <p style={{ marginTop: 10, fontSize: 14, color: "var(--brick)" }}>
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
+import { Jost, Spectral } from "next/font/google";
 import { PostHogPageView } from "@/components/posthog-pageview";
 import "./globals.css";
+import "./brand.css";
 
-const sans = Source_Sans_3({
+const sans = Jost({
   variable: "--font-sans",
   subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600"],
 });
 
-const serif = Cormorant_Garamond({
+const serif = Spectral({
   variable: "--font-serif",
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {

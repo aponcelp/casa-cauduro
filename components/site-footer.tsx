@@ -32,11 +32,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p className="text-xs text-[#8a8378]">{t.footer.rights}</p>
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-3 text-xs tracking-[0.16em] uppercase text-[#bdb6ab]">
-          <Link href={publicPath(locale, "/obra")}>{t.nav.obra}</Link>
+          <Link href={publicPath(locale, "/")}>{t.nav.obra}</Link>
           <Link href={publicPath(locale, "/casa")}>{t.nav.casa}</Link>
-          <Link href={publicPath(locale, "/visita")}>{t.nav.visita}</Link>
           <Link href={publicPath(locale, "/tienda")}>{t.nav.tienda}</Link>
-          <Link href={publicPath(locale, "/biografia")}>{t.nav.biografia}</Link>
+          <Link href={publicPath(locale, "/autor")}>{t.nav.autor}</Link>
           <Link href={publicPath(locale, "/terminos")}>{t.footer.terms}</Link>
           <Link href={publicPath(locale, "/privacidad")}>
             {t.footer.privacy}
