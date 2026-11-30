@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e7e3dc;
-  --foreground: #1a1814;
-  --rust: #8c3b2a;
-  --muted: #5c574f;
-  --line: #d4cfc6;
-  --ink: #1a1814;
-  --paper: #e7e3dc;
+  --background: #f5f2ec;
+  --foreground: #211d19;
+  --rust: #a6301f;
+  --muted: rgba(33, 29, 25, 0.74);
+  --line: rgba(33, 29, 25, 0.14);
+  --ink: #211d19;
+  --paper: #f5f2ec;
+  --paper-2: #ebe6dd;
+  --panel: #36302a;
+  --brick: #a6301f;
+  --brick-d: #84271a;
 }
 
 @theme inline {
@@ -21,42 +25,6 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slow-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
-}
-
-.anim-fade-up {
-  animation: fade-up 0.9s ease-out both;
-}
-
-.anim-fade-up-delay {
-  animation: fade-up 1s ease-out 0.2s both;
-}
-
-.anim-fade-up-delay-2 {
-  animation: fade-up 1s ease-out 0.4s both;
-}
-
-.anim-hero-zoom {
-  animation: slow-zoom 18s ease-out both;
 }
 
 .prose-casa p + p {

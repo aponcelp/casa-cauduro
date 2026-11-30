@@ -6,9 +6,8 @@ import type { Locale } from "@/lib/locale";
 import { publicPath } from "@/lib/locale";
 
 const NAV = [
-  ["obra", "/obra"],
+  ["obra", "/"],
   ["casa", "/casa"],
-  ["visita", "/visita"],
   ["cartelera", "/cartelera"],
   ["tienda", "/tienda"],
   ["contacto", "/contacto"],

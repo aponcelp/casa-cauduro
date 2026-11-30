@@ -7,7 +7,7 @@ import {
 
 /**
  * Stripe success_url lands here with session_id.
- * Verify paid visita session → set unlock cookie → redirect to /visita
+ * Verify paid visita session → set unlock cookie → redirect to /casa
  * on the same host that handled this request (preview or production).
  */
 export async function GET(request: Request) {
@@ -15,23 +15,23 @@ export async function GET(request: Request) {
   const sessionId = searchParams.get("session_id");
   const locale = searchParams.get("locale") === "en" ? "en" : "es";
   const origin = requestOrigin(request);
-  const visitaPath = locale === "en" ? "/en/visita" : "/visita";
+  const casaPath = locale === "en" ? "/en/casa" : "/casa";
 
   if (!sessionId) {
     return NextResponse.redirect(
-      `${origin}${visitaPath}?checkout=missing_session`,
+      `${origin}${casaPath}?checkout=missing_session`,
     );
   }
 
   const check = await verifyVisitCheckoutSession(sessionId);
   if (!check.paid || !check.sessionId) {
     return NextResponse.redirect(
-      `${origin}${visitaPath}?checkout=unpaid`,
+      `${origin}${casaPath}?checkout=unpaid`,
     );
   }
 
   const response = NextResponse.redirect(
-    `${origin}${visitaPath}?checkout=success`,
+    `${origin}${casaPath}?checkout=success`,
   );
   const opts = unlockCookieOptions(check.sessionId);
   response.cookies.set(opts.name, opts.value, {

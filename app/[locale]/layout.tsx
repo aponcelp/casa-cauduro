@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
 import { isLocale } from "@/lib/locale";
 
 export function generateStaticParams() {
@@ -19,7 +18,6 @@ export default async function LocaleLayout({
   return (
     <div lang={locale} className="flex min-h-full flex-col">
       {children}
-      <SiteFooter locale={locale} />
     </div>
   );
 }

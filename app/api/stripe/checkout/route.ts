@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       locale: "es",
       customer_creation: "if_required",
       success_url: `${origin}/api/stripe/visit-success?session_id={CHECKOUT_SESSION_ID}&locale=${locale}`,
-      cancel_url: `${origin}${localePrefix}/visita?checkout=cancel`,
+      cancel_url: `${origin}${localePrefix}/casa?checkout=cancel`,
       line_items: [
         {
           quantity: 1,

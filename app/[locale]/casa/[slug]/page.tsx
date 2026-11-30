@@ -45,7 +45,7 @@ export default async function CasaPage({
           <CtaLink
             cta="casa_visita"
             locale={locale}
-            href={publicPath(locale, "/visita")}
+            href={publicPath(locale, "/casa")}
             className="mt-10 inline-block bg-[#8c3b2a] px-5 py-3 text-xs tracking-[0.18em] uppercase text-[#e7e3dc]"
           >
             {t.casa.cta}

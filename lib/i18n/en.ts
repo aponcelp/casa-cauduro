@@ -11,7 +11,25 @@ export const en = {
     tienda: "Shop",
     contacto: "Contact",
     biografia: "Biography",
+    autor: "Artist",
     tecnica: "Technique",
+  },
+  autor: {
+    title: "Rafael Cauduro",
+    hero: "Mexican painter and muralist. Life and work.",
+    crumb: "ARTIST",
+    bioLead:
+      "Rafael Cauduro (1950–2022) holds a singular place in contemporary Mexican art. His work is a radical exploration of the limits between representation and reality, between the surface and what time, history and human experience inscribe upon it. Through a practice that spanned painting, drawing, sculpture and monumental interventions in architectural space, Cauduro developed a language of his own, able to turn matter into memory and decay into a form of revelation.",
+    bioClose:
+      "Rafael Cauduro’s work invites us to look again at what we thought we knew. In it, surfaces speak, spaces remember and material traces reveal what history does not always manage to erase. His legacy remains in that capacity to make visible what usually stays hidden, and to turn aesthetic experience into a questioning of our world.",
+    hiperTitle: "Hyperrealism",
+    hiperBody:
+      "Although his work is often linked to hyperrealism, that label is not enough to grasp its reach. Technical precision and material virtuosity are, for Cauduro, means of going beyond appearance. His realism does not seek to confirm the world as we know it, but to make it strange, unsettling and deeply meaningful. In that operation, the everyday takes on a symbolic dimension and the monumental becomes a reflection on human fragility, memory, power and the passage of time.",
+    tiempoTitle: "The passage of time",
+    tiempoBody:
+      "Far from reproducing reality as a still image, his work subjects it to a deep transfiguration. Cracked walls, eroded surfaces, objects, architectural spaces and human figures appear marked by the traces of time. The fissure, the stain, wear and ruin cease to be accidents and become signs of a complex reality where beauty and violence, permanence and disappearance, the visible and the hidden coexist. In his work, matter is not a passive support: it is a territory where the tensions of existence appear.",
+    bioTitle: "Biography",
+    bioNote: "Some moments from his career; there is much more.",
   },
   obraCats: {
     murales: "Murals",
@@ -35,17 +53,22 @@ export const en = {
     switchTo: "Español",
   },
   home: {
-    kicker: "Mexican artist and muralist · 1950–2022",
-    title: "Rafael Cauduro",
-    hook: "Making the passage of time visible.",
-    lead: "For more than fifty years he made painting a territory where memory clings to walls, skin and architecture. His work turned surface into testimony, and the trace into one of the deepest experiences of the human condition.",
+    kicker: "RAFAEL CAUDURO · 1950–2022",
+    title: "Work and technique",
+    hook: "Mexican painter and muralist. Explore some of the themes he addressed in his work and the techniques he pioneered throughout his career.",
+    lead: "Rafael Cauduro (Mexico City, 1950) spent more than four decades painting walls, train cars, façades and bodies marked by time. Working in mixed techniques, many of his own invention, as well as glass and bronze, he built surfaces that imitate damp, rust and wear: what he called an \"understandable lie\", paraphrasing Kundera. His public work includes murals in the Insurgentes Metro station (1990), the Supreme Court of Justice of the Nation (2009) and the Edificio Cauduro (2014).",
     quote: "“I paint lies.”",
-    ctaVisita: "Visit the house",
+    ctaVisita: "Book your visit",
     ctaObra: "See his work",
     ctaCartelera: "On view",
-    sectionObra: "From his work",
-    sectionCasa: "The house where Cauduro lived and created",
+    sectionObra: "The Work",
+    sectionVisitaObra: "Visit the Work",
+    sectionCasa: "Casa Cauduro",
     sectionCartelera: "On view",
+    visitaObraLead:
+      "Discover the space where Rafael Cauduro lived and painted in Cuernavaca. A guided tour of the studio, gardens and work areas.",
+    muralesNote: "Murals that can be visited in Mexico City.",
+    seeAllShows: "See all exhibitions →",
   },
   obra: {
     title: "The Work",
@@ -64,7 +87,7 @@ export const en = {
   casa: {
     title: "Casa Cauduro",
     intro:
-      "Casa Cauduro in Cuernavaca, Morelos, is the home where the maestro spent his last years and the workshop where he shaped many of his most iconic works.",
+      "Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael Cauduro spent his last years and the workshop where he worked on pieces such as the panels of the Condominio mural.",
     cta: "Book your visit",
   },
   visita: {

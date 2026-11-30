@@ -1,32 +1,29 @@
-import { SiteHeader } from "@/components/site-header";
+import { BrandShell } from "@/components/brand-shell";
 import type { Locale } from "@/lib/locale";
 
 export function PageShell({
   locale,
   path,
   children,
-  bleed = false,
+  active,
+  padded = true,
 }: {
   locale: Locale;
   path: string;
   children: React.ReactNode;
   bleed?: boolean;
+  padded?: boolean;
+  active?: "autor" | "obra" | "visita" | "tienda" | "contacto" | "cartelera";
 }) {
-  if (bleed) {
-    return (
-      <>
-        <SiteHeader locale={locale} path={path} transparent />
-        <main className="flex-1">{children}</main>
-      </>
-    );
-  }
-
   return (
-    <>
-      <SiteHeader locale={locale} path={path} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8 sm:py-16">
-        {children}
-      </main>
-    </>
+    <BrandShell locale={locale} path={path} active={active}>
+      {padded ? (
+        <div className="r-sec" style={{ paddingTop: 48, paddingBottom: 72 }}>
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+    </BrandShell>
   );
 }
