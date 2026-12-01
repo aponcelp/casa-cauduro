@@ -2,17 +2,12 @@ import Link from "next/link";
 import { BrandShell } from "@/components/brand-shell";
 import { CarteleraFeature } from "@/components/cartelera-feature";
 import { HeroCycle } from "@/components/hero-cycle";
-import { MosaicTile } from "@/components/mosaic-tile";
-import {
-  CATEGORY_META,
-  CATEGORY_MOSAIC,
-  HOME_HERO_IMAGES,
-  OBRA_CATEGORIES,
-} from "@/lib/design/categories";
+import { HOME_PAGE_HERO_IMAGES } from "@/lib/design/categories";
 import { listDocs } from "@/lib/content";
 import { getDictionary } from "@/lib/i18n";
 import { parseLocale, publicPath } from "@/lib/locale";
 
+/** 1a — Home (artist hook). Must live at /. */
 export default async function HomePage({
   params,
 }: {
@@ -24,101 +19,142 @@ export default async function HomePage({
   const shows = listDocs("cartelera", locale);
   const maqro = shows.find((s) => s.slug.includes("maqro")) ?? shows[0];
 
+  const obraTiles = [
+    {
+      href: "/obra/gran-formato",
+      tag: locale === "en" ? "Large format" : "Gran formato",
+      name: locale === "en" ? "Red Wagon" : "Vagón Rojo",
+      src: "/media/oleo_04.webp",
+      pos: "center 34%",
+      fit: "contain" as const,
+    },
+    {
+      href: "/obra/murales",
+      tag: locale === "en" ? "Mural" : "Mural",
+      name: locale === "en" ? "Seven Major Crimes" : "Siete Crímenes Mayores",
+      src: "/media/scjn_introito.jpg",
+      pos: "center",
+      fit: "cover" as const,
+    },
+    {
+      href: "/obra/vidrio",
+      tag: locale === "en" ? "Glass" : "Vidrio",
+      name: locale === "en" ? "Broken old man" : "Viejito roto",
+      src: "/media/vidrio_viejito.webp",
+      pos: "center",
+      fit: "cover" as const,
+    },
+    {
+      href: "/obra/escultorico",
+      tag: locale === "en" ? "Sculpture" : "Escultórico",
+      name: locale === "en" ? "The Martyr" : "El Mártir",
+      src: "/media/escultura_martir.jpg",
+      pos: "center 30%",
+      fit: "cover" as const,
+    },
+  ];
+
   return (
-    <BrandShell locale={locale} path="/" active="obra">
-      <div className="r-hero">
-        <HeroCycle images={HOME_HERO_IMAGES} className="cyc cyc8" />
+    <BrandShell locale={locale} path="/">
+      <div className="r-hero" style={{ height: 640 }}>
+        <HeroCycle images={HOME_PAGE_HERO_IMAGES} className="cyc cyc6" />
         <span className="r-hk">{t.home.kicker}</span>
         <div className="r-hcap">
-          <h1>
-            <em>{t.home.title}</em>
-          </h1>
-          <p>{t.home.hook}</p>
+          <h1>{t.home.title}</h1>
+          <p>
+            {t.home.hook}
+            <br />
+            <span style={{ letterSpacing: "0.34px" }}>{t.home.hookLine2}</span>
+          </p>
+          <div className="r-hbtns">
+            <Link className="r-hb1" href={publicPath(locale, "/obra")}>
+              {t.home.ctaObra}
+            </Link>
+            <Link className="r-hb2" href={publicPath(locale, "/casa")}>
+              {t.home.ctaCasa}
+            </Link>
+          </div>
         </div>
       </div>
 
-      <div className="r-sec" style={{ position: "relative" }}>
-        <div className="r-sh">
-          <div>
-            <h2>{t.home.sectionObra}</h2>
-          </div>
+      <div className="au-bio" style={{ paddingTop: 76 }}>
+        <div className="au-portrait">
+          <div
+            className="phr img"
+            style={{
+              backgroundImage: "url(/media/casa_img_rafael_retrato.jpg)",
+              backgroundPosition: "70% center",
+            }}
+            role="img"
+            aria-label="Rafael Cauduro"
+          />
         </div>
-        <div className="r-grid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
-          {OBRA_CATEGORIES.map((cat) => {
-            const meta = CATEGORY_META[cat];
-            return (
-              <MosaicTile
-                key={cat}
-                href={publicPath(locale, `/obra/${cat}`)}
-                name={locale === "en" ? meta.en : meta.es}
-                tag={locale === "en" ? meta.tagEn : meta.tagEs}
-                images={CATEGORY_MOSAIC[cat]}
-              />
-            );
-          })}
+        <div className="au-bio-t">
+          <p>{t.home.lead}</p>
+          <p>{t.home.lead2}</p>
+          <p>{t.home.lead3}</p>
+          <Link
+            className="r-btn"
+            href={publicPath(locale, "/autor")}
+            style={{ marginTop: 32 }}
+          >
+            {t.home.ctaAutor}
+          </Link>
         </div>
       </div>
 
       <div className="r-sec">
         <div className="r-sh">
           <div>
-            <h2>{t.home.sectionVisitaObra}</h2>
+            <h2>{t.home.sectionDeSuObra}</h2>
           </div>
+          <Link href={publicPath(locale, "/obra")}>{t.home.seeAllObra}</Link>
         </div>
-        <div className="r-feat">
-          <div
-            className="phr img"
-            style={{ backgroundImage: "url(/media/casa_img_entrada.jpg)" }}
-          />
-          <div className="r-feat-t">
-            <h3>{t.home.sectionCasa}</h3>
-            <p>{t.home.visitaObraLead}</p>
-            <Link
-              className="r-btn"
-              href={publicPath(locale, "/casa")}
-              style={{ color: "#141110", background: "#e9c7a0" }}
-            >
-              {t.home.ctaVisita}
-            </Link>
-          </div>
-        </div>
-        <p
-          className="sh-note"
-          style={{ margin: "56px 0 28px", maxWidth: 640, textAlign: "left" }}
+        <div
+          className="r-grid"
+          style={{ gridTemplateColumns: "repeat(4,1fr)", gap: 6 }}
         >
-          {t.home.muralesNote}
-        </p>
-        <div className="r-grid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
-          <MosaicTile
-            href={publicPath(locale, "/obra/murales#m-condominio")}
-            name="Edificio Cauduro"
-            tag="EL CONDOMINIO"
-            images={CATEGORY_MOSAIC.murales.slice(0, 4)}
-          />
-          <MosaicTile
-            href={publicPath(locale, "/obra/murales#m-scjn")}
-            name={
-              locale === "en"
-                ? "Supreme Court of Justice"
-                : "Suprema Corte de Justicia"
-            }
-            tag="Siete Crímenes Mayores"
-            images={[
-              "/media/scjn_tortura_t.webp",
-              "/media/scjn_introito_t.webp",
-              "/media/scjn_tzompantli_t.webp",
-            ]}
-          />
-          <MosaicTile
-            href={publicPath(locale, "/obra/murales#m-metro")}
-            name="Metro Insurgentes"
-            tag="Escenarios Subterráneos"
-            images={[
-              "/media/metro_paris.jpg",
-              "/media/metro_londres.jpg",
-              "/media/metro_paris_detalle.jpg",
-            ]}
-          />
+          {obraTiles.map((tile) => (
+            <Link
+              key={tile.href}
+              className="r-cat"
+              href={publicPath(locale, tile.href)}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: `url('${tile.src}')`,
+                  backgroundPosition: tile.pos,
+                  backgroundSize: tile.fit,
+                  backgroundRepeat: "no-repeat",
+                  backgroundColor: "#ddd7cc",
+                }}
+              />
+              <div className="r-cl">
+                <span>{tile.tag}</span>
+                <b>{tile.name}</b>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="r-feat">
+        <div
+          className="phr img"
+          style={{ backgroundImage: "url(/media/casa_img_entrada.jpg)" }}
+        />
+        <div className="r-feat-t">
+          <h3>{t.home.sectionCasa}</h3>
+          <p>{t.home.casaLead}</p>
+          <Link
+            className="r-btn"
+            href={publicPath(locale, "/casa")}
+            style={{ color: "#141110", background: "#e9c7a0" }}
+          >
+            {t.home.ctaCasaFull}
+          </Link>
         </div>
       </div>
 

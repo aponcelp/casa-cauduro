@@ -34,7 +34,7 @@ function Crumb({
   return (
     <div className="ce-crumb">
       {locale === "en" ? "Home" : "Inicio"} &nbsp;·&nbsp;{" "}
-      <Link href={publicPath(locale, "/")}>
+      <Link href={publicPath(locale, "/obra")}>
         {locale === "en" ? "Work" : "Obra"}
       </Link>{" "}
       &nbsp;·&nbsp; <b>{label}</b>
@@ -53,8 +53,8 @@ function CarteleraBlock({ locale }: { locale: Locale }) {
       venue={maqro.frontmatter.venue ?? ""}
       body={
         locale === "en"
-          ? "Current exhibition at MAQRO, Querétaro."
-          : "Exposición en curso en el MAQRO, Querétaro."
+          ? "The Museo de Arte de Querétaro, the Friends of the Museo de Arte de Querétaro and MARS present Rafael Cauduro’s exhibition for MAQRO’s 38th anniversary. Opening: 18 September 2026, 19:30. Free entry."
+          : "El Museo de Arte de Querétaro, los Amigos del Museo de Arte de Querétaro y MARS presentan la exposición de Rafael Cauduro con motivo del 38.º aniversario del MAQRO. Inauguración: 18 de septiembre de 2026, 19:30 h. Entrada libre."
       }
       dates={
         locale === "en"

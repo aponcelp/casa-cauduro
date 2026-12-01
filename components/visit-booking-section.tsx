@@ -1,153 +1,291 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalEmbed } from "@/components/cal-embed";
 import { VisitPayButton } from "@/components/visit-pay-button";
-import { calEmbedIsPlaceholder, calEmbedUrl } from "@/lib/calcom";
-import { readDoc } from "@/lib/content";
-import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 import { publicPath } from "@/lib/locale";
-import { stripeConfigured } from "@/lib/stripe";
-import {
-  VISIT_PRODUCT_SLUG,
-  visitIsUnlocked,
-} from "@/lib/visit-unlock";
 
-export function VisitBookingFallback({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale);
+export function VisitBookingFallback({
+  locale,
+  copy,
+}: {
+  locale: Locale;
+  copy: {
+    priceLabel: string;
+    cta: string;
+    payLocked: string;
+  };
+}) {
   return (
     <div className="ce-book" id="book">
       <div className="ce-bhead">
-        <p className="n">{t.visita.priceLabel}</p>
-        <h2>{t.casa.cta}</h2>
-        <p>{t.visita.payLocked}</p>
+        <p className="n">{copy.priceLabel}</p>
+        <h2>{copy.cta}</h2>
+        <p>{copy.payLocked}</p>
       </div>
     </div>
   );
 }
 
-export async function VisitBookingSection({
+type VisitCopy = {
+  priceLabel: string;
+  peopleLabel: string;
+  totalLabel: string;
+  stepPeople: string;
+  stepSchedule: string;
+  book: string;
+  bookLead: string;
+  cta: string;
+  payCta: string;
+  payLocked: string;
+  unlocked: string;
+  cancelled: string;
+  unpaid: string;
+  stripeMissing: string;
+  embedMissing: string;
+  whatsapp: string;
+  tcLabel: string;
+  tcWarn: string;
+};
+
+export function VisitBookingClient({
   locale,
-  searchParams,
+  price,
+  productTitle,
+  productMedium,
+  unlocked,
+  checkout,
+  embed,
+  placeholder,
+  stripeOk,
+  copy,
 }: {
   locale: Locale;
-  searchParams: Promise<{ checkout?: string; session_id?: string }>;
+  price: number | undefined;
+  productTitle: string;
+  productMedium?: string;
+  unlocked: boolean;
+  checkout?: string;
+  embed: string;
+  placeholder: boolean;
+  stripeOk: boolean;
+  copy: VisitCopy;
 }) {
-  const query = await searchParams;
-  const t = getDictionary(locale);
-  const product = readDoc("visita", VISIT_PRODUCT_SLUG, locale);
-  const embed = calEmbedUrl();
-  const placeholder = calEmbedIsPlaceholder();
-  const unlocked = await visitIsUnlocked();
-  const price = product?.frontmatter.precio_mxn;
-  const checkout = query.checkout;
+  const [people, setPeople] = useState(2);
+  const [tcOk, setTcOk] = useState(false);
+  const [tcWarn, setTcWarn] = useState(false);
+  const unit = price ?? 500;
+  const total = useMemo(() => unit * people, [unit, people]);
 
   return (
     <div className="ce-book" id="book" style={{ scrollMarginTop: 20 }}>
       <div className="ce-bhead">
-        <p className="n">{t.visita.priceLabel}</p>
-        <h2>{t.casa.cta}</h2>
-        <p>
-          {locale === "en"
-            ? "Pay online first to unlock the calendar and choose your time."
-            : "Paga en línea primero para desbloquear el calendario y elegir tu horario."}
-        </p>
+        <p className="n">{copy.book}</p>
+        <h2>{copy.cta}</h2>
+        <p>{copy.bookLead}</p>
       </div>
 
-      <div className="ce-grid" style={{ maxWidth: 720 }}>
-        <div className="ce-col" style={{ gridColumn: "1 / -1" }}>
-          {price ? (
-            <div className="ce-line tot">
-              <span>{product?.frontmatter.title ?? t.visita.book}</span>
-              <b>MXN {price.toLocaleString(locale === "en" ? "en-US" : "es-MX")}</b>
+      <div className="ce-grid">
+        <div className="ce-col">
+          <h4>{copy.stepPeople}</h4>
+          <div className="ce-ppl">
+            <div className="lbl">
+              <b>{copy.peopleLabel}</b>
+              <span>
+                MXN {unit.toLocaleString(locale === "en" ? "en-US" : "es-MX")}{" "}
+                {locale === "en" ? "per person" : "por persona"}
+              </span>
             </div>
-          ) : null}
-          {product?.frontmatter.medium ? (
+            <div className="ce-step">
+              <button
+                type="button"
+                aria-label="-"
+                onClick={() => setPeople((p) => Math.max(1, p - 1))}
+              >
+                –
+              </button>
+              <span className="num">{people}</span>
+              <button
+                type="button"
+                aria-label="+"
+                onClick={() => setPeople((p) => Math.min(20, p + 1))}
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div className="ce-line">
+            <span>
+              {people} × MXN{" "}
+              {unit.toLocaleString(locale === "en" ? "en-US" : "es-MX")}
+            </span>
+            <span>
+              MXN{" "}
+              {(unit * people).toLocaleString(
+                locale === "en" ? "en-US" : "es-MX",
+              )}
+            </span>
+          </div>
+          <div className="ce-line tot">
+            <span>{copy.totalLabel}</span>
+            <b>
+              MXN {total.toLocaleString(locale === "en" ? "en-US" : "es-MX")}
+            </b>
+          </div>
+
+          {productMedium ? (
             <p style={{ marginTop: 8, color: "rgba(33,29,25,.74)", fontSize: 14 }}>
-              {product.frontmatter.medium}
+              {productMedium}
             </p>
           ) : null}
 
           {checkout === "cancel" ? (
             <p style={{ marginTop: 14, color: "rgba(33,29,25,.74)" }}>
-              {t.visita.cancelled}
+              {copy.cancelled}
             </p>
           ) : null}
           {checkout === "unpaid" || checkout === "missing_session" ? (
-            <p style={{ marginTop: 14, color: "var(--brick)" }}>{t.visita.unpaid}</p>
+            <p style={{ marginTop: 14, color: "var(--brick)" }}>{copy.unpaid}</p>
           ) : null}
 
-          {unlocked ? (
-            <p style={{ marginTop: 18, color: "#3d5a3d" }}>{t.visita.unlocked}</p>
-          ) : (
+          {!unlocked ? (
             <>
-              <p style={{ marginTop: 14, color: "rgba(33,29,25,.74)", lineHeight: 1.6 }}>
-                {t.visita.payLocked}
-              </p>
-              <div className="ce-tc" style={{ marginTop: 16 }}>
-                <p style={{ margin: 0, font: "400 13px/1.5 Jost,sans-serif", color: "rgba(33,29,25,.74)" }}>
-                  {locale === "en" ? (
+              <label
+                className="ce-tc"
+                style={{
+                  display: "flex",
+                  gap: 12,
+                  alignItems: "flex-start",
+                  marginTop: 18,
+                  cursor: "pointer",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={tcOk}
+                  onChange={(e) => {
+                    setTcOk(e.target.checked);
+                    if (e.target.checked) setTcWarn(false);
+                  }}
+                  style={{ marginTop: 4 }}
+                />
+                <span
+                  style={{
+                    font: "400 13px/1.5 Jost,sans-serif",
+                    color: "rgba(33,29,25,.74)",
+                  }}
+                >
+                  {copy.tcLabel.split("Términos").length > 1 ||
+                  copy.tcLabel.includes("Terms") ? (
                     <>
-                      By continuing you accept the{" "}
-                      <Link href={publicPath(locale, "/terminos")}>
-                        booking terms and conditions
-                      </Link>
-                      .
+                      {locale === "en" ? (
+                        <>
+                          I have read and accept the{" "}
+                          <Link href={publicPath(locale, "/terminos")}>
+                            Visit Terms and Conditions
+                          </Link>{" "}
+                          and the{" "}
+                          <Link href={publicPath(locale, "/privacidad")}>
+                            Privacy Notice
+                          </Link>{" "}
+                          of Casa Cauduro.
+                        </>
+                      ) : (
+                        <>
+                          He leído y acepto los{" "}
+                          <Link href={publicPath(locale, "/terminos")}>
+                            Términos y Condiciones de Visita
+                          </Link>{" "}
+                          y el{" "}
+                          <Link href={publicPath(locale, "/privacidad")}>
+                            Aviso de Privacidad
+                          </Link>{" "}
+                          de Casa Cauduro.
+                        </>
+                      )}
                     </>
                   ) : (
-                    <>
-                      Al continuar aceptas los{" "}
-                      <Link href={publicPath(locale, "/terminos")}>
-                        términos y condiciones de reservación
-                      </Link>
-                      .
-                    </>
+                    copy.tcLabel
                   )}
+                </span>
+              </label>
+              {tcWarn ? (
+                <p style={{ marginTop: 10, color: "var(--brick)", fontSize: 13 }}>
+                  {copy.tcWarn}
                 </p>
+              ) : null}
+              <div
+                onClickCapture={(e) => {
+                  if (!tcOk) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setTcWarn(true);
+                  }
+                }}
+              >
+                <VisitPayButton
+                  locale={locale}
+                  label={copy.payCta}
+                  disabledLabel={copy.stripeMissing}
+                  configured={stripeOk}
+                  quantity={people}
+                />
               </div>
-              <VisitPayButton
-                locale={locale}
-                label={t.visita.payCta}
-                disabledLabel={t.visita.stripeMissing}
-                configured={stripeConfigured()}
-              />
+              <p
+                style={{
+                  marginTop: 14,
+                  fontSize: 13,
+                  color: "rgba(33,29,25,.62)",
+                  lineHeight: 1.5,
+                }}
+              >
+                {copy.payLocked}
+              </p>
             </>
+          ) : (
+            <p style={{ marginTop: 18, color: "#3d5a3d" }}>{copy.unlocked}</p>
+          )}
+        </div>
+
+        <div className="ce-col">
+          <h4>{copy.stepSchedule}</h4>
+          {unlocked ? (
+            placeholder ? (
+              <p style={{ color: "rgba(33,29,25,.74)" }}>{copy.embedMissing}</p>
+            ) : (
+              <CalEmbed url={embed} />
+            )
+          ) : (
+            <div
+              style={{
+                border: "1px dashed rgba(33,29,25,.2)",
+                padding: "48px 20px",
+                textAlign: "center",
+                color: "rgba(33,29,25,.55)",
+              }}
+            >
+              <p
+                style={{
+                  margin: 0,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  fontSize: 13,
+                }}
+              >
+                {productTitle}
+              </p>
+              <p style={{ margin: "12px 0 0", fontSize: 14 }}>
+                {locale === "en"
+                  ? "Calendar unlocks after payment."
+                  : "El calendario se desbloquea después del pago."}
+              </p>
+            </div>
           )}
         </div>
       </div>
-
-      {unlocked ? (
-        placeholder ? (
-          <p
-            style={{
-              maxWidth: 720,
-              margin: "28px auto 0",
-              textAlign: "center",
-              color: "rgba(239,231,217,.85)",
-            }}
-          >
-            {t.visita.embedMissing}
-          </p>
-        ) : (
-          <div style={{ maxWidth: 900, margin: "32px auto 0" }}>
-            <CalEmbed url={embed} />
-          </div>
-        )
-      ) : (
-        <div
-          style={{
-            maxWidth: 720,
-            margin: "28px auto 0",
-            border: "1px dashed rgba(233,199,160,.35)",
-            padding: "40px 24px",
-            textAlign: "center",
-            color: "rgba(239,231,217,.74)",
-          }}
-        >
-          <p style={{ margin: 0, letterSpacing: "0.14em", textTransform: "uppercase", fontSize: 13 }}>
-            {t.visita.book}
-          </p>
-        </div>
-      )}
 
       <div className="ce-help">
         <p>{locale === "en" ? "More questions?" : "Para más dudas"}</p>
@@ -156,7 +294,7 @@ export async function VisitBookingSection({
           target="_blank"
           rel="noreferrer"
         >
-          {t.visita.whatsapp}
+          {copy.whatsapp}
         </a>
       </div>
     </div>

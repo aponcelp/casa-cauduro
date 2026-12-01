@@ -1,11 +1,7 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { BrandShell } from "@/components/brand-shell";
 import { HeroCycle } from "@/components/hero-cycle";
-import {
-  VisitBookingFallback,
-  VisitBookingSection,
-} from "@/components/visit-booking-section";
+import { VisitBookingSection } from "@/components/visit-booking-server";
 import { VISIT_HERO_IMAGES } from "@/lib/design/categories";
 import { listDocs } from "@/lib/content";
 import { getDictionary } from "@/lib/i18n";
@@ -42,8 +38,23 @@ export default async function CasaVisitPage({
 
       <div className="ce-intro">
         <div>
-          <h2>{t.home.sectionCasa}</h2>
-          <p>{t.casa.intro}</p>
+          <h2>{t.casa.introTitle}</h2>
+          <p>
+            {locale === "en" ? (
+              <>
+                Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael
+                Cauduro spent his last years and, at the same time, the workshop
+                where he worked on pieces such as the panels of the mural{" "}
+                <i>Condominio</i>.
+              </>
+            ) : (
+              <>
+                La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael
+                Cauduro vivió sus últimos años y, a la vez, el taller donde
+                trabajó obras como los paneles del mural <i>Condominio</i>.
+              </>
+            )}
+          </p>
           <p>
             {locale === "en"
               ? "During your visit you’ll walk through the rooms and gardens of the house and the corners of the studio where his creations were born: you’ll learn about his artistic process and discover details of his legacy, from original sketches to the techniques that defined his career."
@@ -80,12 +91,13 @@ export default async function CasaVisitPage({
         <div className="ce-gg">
           {rooms.map((room, i) =>
             room.frontmatter.imagen ? (
-              <Link
+              <div
                 key={room.slug}
-                href={publicPath(locale, `/casa/${room.slug}`)}
                 className={`phr img ${i === 0 ? "a" : i === 1 ? "b" : ""}`}
                 style={{ backgroundImage: `url(${room.frontmatter.imagen})` }}
                 data-l={room.frontmatter.title}
+                role="img"
+                aria-label={room.frontmatter.title}
               />
             ) : null,
           )}
@@ -96,16 +108,40 @@ export default async function CasaVisitPage({
         {(
           locale === "en"
             ? [
-                ["By reservation only", "Times subject to availability.", "Monday to Sunday 10:00 – 16:00"],
-                ["Location", "Cuernavaca, Morelos", "Exact address sent once your booking is confirmed."],
-                ["Duration", "~120 minutes", "Guided tour of the artist’s studio, gardens and house."],
-                ["Groups", "Up to 10 people", "For larger groups, contact us"],
+                [
+                  "By reservation only",
+                  "Times subject to availability.",
+                  "Monday to Sunday 10:00 – 16:00",
+                ],
+                [
+                  "Location",
+                  "Cuernavaca, Morelos",
+                  "Exact address sent once your booking is confirmed.",
+                ],
+                [
+                  "Duration",
+                  "~120 minutes",
+                  "Guided tour of the artist’s studio, gardens and house.",
+                ],
+                ["Groups", "Up to 20 people", "For larger groups, contact us"],
               ]
             : [
-                ["Únicamente con reservación", "Horarios sujetos a disponibilidad.", "Lunes a Domingo 10:00 - 16:00"],
-                ["Ubicación", "Cuernavaca, Morelos", "Dirección exacta enviada al confirmar tu reservación."],
-                ["Duración", "~120 minutos", "Recorrido guiado por el estudio, jardines y casa del artista."],
-                ["Grupos", "Hasta 10 personas", "Para grupos mayores, contáctanos"],
+                [
+                  "Únicamente con reservación",
+                  "Horarios sujetos a disponibilidad.",
+                  "Lunes a Domingo 10:00 - 16:00",
+                ],
+                [
+                  "Ubicación",
+                  "Cuernavaca, Morelos",
+                  "Dirección exacta enviada al confirmar tu reservación.",
+                ],
+                [
+                  "Duración",
+                  "~120 minutos",
+                  "Recorrido guiado por el estudio, jardines y casa del artista.",
+                ],
+                ["Grupos", "Hasta 20 personas", "Para grupos mayores, contáctanos"],
               ]
         ).map(([k, b, p]) => (
           <div className="ce-ic" key={k}>
@@ -116,9 +152,29 @@ export default async function CasaVisitPage({
         ))}
       </div>
 
-      <Suspense fallback={<VisitBookingFallback locale={locale} />}>
-        <VisitBookingSection locale={locale} searchParams={searchParams} />
-      </Suspense>
+      <VisitBookingSection locale={locale} searchParams={searchParams} />
+
+      <div className="r-sec" style={{ paddingTop: 24 }}>
+        <Link
+          href={publicPath(locale, "/tienda")}
+          className="ce-shop"
+          style={{ maxWidth: 640, margin: "0 auto", color: "inherit" }}
+        >
+          <p className="lead">
+            <b>
+              {locale === "en"
+                ? "Complement your visit"
+                : "Complementa tu visita"}
+            </b>
+            {locale === "en"
+              ? " with a Casa Cauduro accessory."
+              : " con un accesorio de Casa Cauduro."}
+          </p>
+          <span style={{ color: "#e9c7a0", letterSpacing: "0.14em", textTransform: "uppercase", fontSize: 13 }}>
+            {locale === "en" ? "See the shop →" : "Ver toda la tienda →"}
+          </span>
+        </Link>
+      </div>
     </BrandShell>
   );
 }
