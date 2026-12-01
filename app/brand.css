@@ -18,7 +18,7 @@
 .r-top .r{display:flex;gap:22px;align-items:center;background:transparent;color:inherit}
 /* nav */
 .r-nav{display:flex;align-items:center;justify-content:space-between;padding:26px 44px;border-bottom:1px solid var(--line)}
-.r-logo{height:52px;display:block}
+.r-logo{height:52px;width:auto;display:block;object-fit:contain}
 .r-menu{display:flex;gap:34px;font:400 13px/1 var(--font-sans),'Jost';letter-spacing:.2em;text-transform:uppercase}
 .r-menu span,.r-menu a{cursor:pointer;color:var(--ink);padding-bottom:6px;border-bottom:1.5px solid transparent;transition:.2s;text-decoration:none}
 .r-menu span:hover,.r-menu a:hover{color:var(--brick)}
@@ -93,7 +93,11 @@
 .r-fcol h5{font:500 13px/1 var(--font-sans),'Jost';letter-spacing:.24em;text-transform:uppercase;color:#e9c7a0;margin:0 0 16px}
 .r-fcol a{display:block;font:400 14px/2.1 var(--font-sans),'Jost';color:rgba(207,199,186,.75);text-decoration:none}
 .r-foot-b{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font:400 13px/1 var(--font-sans),'Jost';letter-spacing:.04em;color:rgba(207,199,186,.74)}
+.r-foot-b a{color:rgba(207,199,186,.85);text-decoration:none}
+.r-foot-b a:hover{color:#e9c7a0}
 .r-foot-b .soc{display:flex;gap:18px}
+.ct-it-t a{color:inherit;text-decoration:none}
+.ct-it-t a:hover{color:#e9c7a0}
 
 /* ================= 4a  CASA+ESTUDIO (página) ================= */
 .ce-hero{position:relative;height:520px}
@@ -562,20 +566,7 @@
 .r-menu-mobile{display:none;flex-wrap:wrap;gap:14px;width:100%;font:400 12px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .r-menu-mobile a{color:var(--ink);text-decoration:none}
 .r-menu-mobile a.on{color:var(--brick)}
-/* cycle hero */
-.cyc{position:absolute;inset:0}
-.cyc .phr{position:absolute;inset:0;opacity:0;animation:cycFade 24s infinite}
-.cyc .phr:nth-child(1){animation-delay:0s}
-.cyc .phr:nth-child(2){animation-delay:3s}
-.cyc .phr:nth-child(3){animation-delay:6s}
-.cyc .phr:nth-child(4){animation-delay:9s}
-.cyc .phr:nth-child(5){animation-delay:12s}
-.cyc .phr:nth-child(6){animation-delay:15s}
-.cyc .phr:nth-child(7){animation-delay:18s}
-.cyc .phr:nth-child(8){animation-delay:21s}
-.cyc2 .phr:nth-child(1){animation:cycFade 8s infinite;animation-delay:0s}
-.cyc2 .phr:nth-child(2){animation:cycFade 8s infinite;animation-delay:4s}
-@keyframes cycFade{0%,8%{opacity:1}12%,100%{opacity:0}}
+/* cycle hero art layers (timing lives in .cyc / .cyc6 / .cyc8 above — do not override with cycFade) */
 .phr.art{background:#211d19}
 .phr.art b,.phr.art i{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;display:block}
 .phr.art::after{content:none}

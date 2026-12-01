@@ -53,25 +53,41 @@ export const es = {
     switchTo: "English",
   },
   home: {
-    kicker: "RAFAEL CAUDURO · 1950–2022",
-    title: "Obra y técnica",
-    hook: "Pintor y muralista mexicano. Explora algunos de los diferentes temas que abordó dentro de su obra y las técnicas que innovó durante su trayectoria.",
-    lead: "Rafael Cauduro (Ciudad de México, 1950) pintó durante más de cuatro décadas muros, vagones, fachadas y cuerpos marcados por el tiempo. Con técnicas mixtas, muchas desarrolladas por él, además de vidrio y bronce, construyó superficies que imitan la humedad, el óxido y el desgaste: lo que él llamaba una \"mentira comprensible\", parafraseando a Kundera. Su obra pública incluye murales en el Metro Insurgentes (1990), la Suprema Corte de Justicia de la Nación (2009) y el Edificio Cauduro (2014).",
+    kicker: "Artista y muralista mexicano · 1950–2022",
+    title: "Rafael Cauduro",
+    hook: "A través del deterioro de la materia, su pintura construye una reflexión sobre la sociedad, el poder y la memoria.",
+    hookLine2: "Haciendo visible el paso del tiempo.",
+    lead: "Rafael Cauduro (Ciudad de México, 1950–2022) pintó durante más de cuatro décadas muros, vagones, fachadas y cuerpos marcados por el tiempo. Con técnicas mixtas, muchas desarrolladas por él, además de vidrio y bronce, construyó superficies que imitan la humedad, el óxido y el desgaste: lo que él llamaba una «mentira comprensible», parafraseando a Kundera.",
+    lead2:
+      "Detrás de esas superficies hay una mirada crítica sobre su tiempo. Su obra aborda la injusticia y la violencia de Estado —el ciclo mural de la Suprema Corte de Justicia de la Nación expone la tortura, el secuestro, la cárcel y la represión—, la migración y las fronteras, la religión y sus imágenes —Cristos, retablos y ángeles fuera de lugar—, la muerte —tzompantlis, calaveras y ruinas— y la discapacidad, a la que dedicó la serie Prótesis. Heredero de la caricatura política, también retrató la Ciudad de México: su deterioro, su ruido visual y el anonimato de quienes la habitan.",
+    lead3:
+      "Su obra pública incluye murales en el Metro Insurgentes (1990), la Suprema Corte de Justicia de la Nación (2009) y el Edificio Cauduro (2014).",
     quote: "«Yo pinto mentiras.»",
     ctaVisita: "Agenda tu visita",
     ctaObra: "Ver su obra",
+    ctaCasa: "Visita la casa",
+    ctaCasaFull: "Visita la Casa Cauduro",
+    ctaAutor: "Conoce al autor →",
     ctaCartelera: "En cartelera",
+    sectionDeSuObra: "De su obra",
+    seeAllObra: "Ver toda la obra →",
     sectionObra: "La Obra",
     sectionVisitaObra: "Visita la Obra",
     sectionCasa: "Casa Cauduro",
     sectionCartelera: "En cartelera",
+    casaLead:
+      "La Casa Cauduro conserva el espacio donde el artista vivió, trabajó y dio forma a su universo pictórico. Hoy abre sus puertas para compartir esa experiencia.",
     visitaObraLead:
-      "Conoce el espacio donde Rafael Cauduro vivió y pintó, en Cuernavaca. Recorrido guiado por el estudio, los jardines y las áreas de obra.",
+      "Conoce el espacio donde Rafael Cauduro vivió y pintó, en Cuernavaca. Recorrido guiado por el estudio, los jardines y la casa de Rafael Cauduro.",
     muralesNote: "Murales que pueden visitarse en la Ciudad de México.",
     seeAllShows: "Ver todas las exposiciones →",
   },
   obra: {
-    title: "La Obra",
+    kicker: "RAFAEL CAUDURO · 1950–2022",
+    title: "Obra y técnica",
+    hook: "Pintor y muralista mexicano. Explora algunos de los diferentes temas que abordó dentro de su obra y las técnicas que innovó durante su trayectoria.",
+    sectionObra: "La Obra",
+    sectionVisitaObra: "Visita la Obra",
     intro:
       "Murales, gran formato, vidrio, dibujo, giclées y escultórico. Lo que aquí se reúne es apenas una muestra de su producción.",
     categories: {
@@ -86,8 +102,9 @@ export const es = {
   },
   casa: {
     title: "Casa Cauduro",
+    introTitle: "La casa donde Cauduro vivió y creó",
     intro:
-      "La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael Cauduro vivió sus últimos años y el taller donde trabajó obras como los paneles del mural Condominio.",
+      "La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael Cauduro vivió sus últimos años y, a la vez, el taller donde trabajó obras como los paneles del mural Condominio.",
     cta: "Agenda tu visita",
   },
   visita: {
@@ -98,47 +115,75 @@ export const es = {
       "La agenda en línea estará disponible en breve. Mientras tanto, escríbenos por WhatsApp.",
     whatsapp: "Contáctanos por WhatsApp",
     book: "Agenda tu visita guiada",
-    priceLabel: "Precio de la visita",
-    payCta: "Pagar y agendar",
+    bookLead: "Selecciona el número de personas, acepta los términos y paga para desbloquear el calendario.",
+    priceLabel: "Precio por persona",
+    peopleLabel: "Visitantes",
+    totalLabel: "Total",
+    stepPeople: "1 · Personas y pago",
+    stepSchedule: "2 · Fecha y horario",
+    payCta: "Pagar y confirmar visita",
     payLocked:
       "El pago en línea desbloquea el calendario. Sin pago no se puede reservar horario.",
-    unlocked:
-      "Pago recibido. Elige tu horario abajo.",
+    unlocked: "Pago recibido. Elige tu horario abajo.",
     cancelled: "Pago cancelado. Puedes intentar de nuevo cuando quieras.",
     unpaid:
       "No pudimos confirmar el pago. Si cobramos tu tarjeta, escríbenos por WhatsApp.",
     stripeMissing:
       "El pago en línea no está disponible por ahora. Escríbenos por WhatsApp para agendar.",
+    tcLabel:
+      "He leído y acepto los Términos y Condiciones de Visita y el Aviso de Privacidad de Casa Cauduro.",
+    tcWarn:
+      "Acepta los Términos y Condiciones y el Aviso de Privacidad para continuar.",
   },
   cartelera: {
-    title: "En cartelera",
-    intro: "Exposiciones y fechas.",
+    title: "Cartelera",
+    intro: "",
     current: "Exposición en curso",
+    crumb: "Inicio · Visita · Cartelera",
   },
   tienda: {
     title: "Tienda",
     intro:
-      "Reproducciones giclée en edición limitada y objetos con la obra del maestro. Comprar abre Stripe Checkout. Las obras únicas se consultan por correo.",
+      "Cada obra original se cotiza de forma individual. Disponible en diferentes escalas. Escríbenos para conocer precio y disponibilidad; nuestro equipo te contactará a la brevedad.",
     buy: "Comprar",
     unavailable: "No disponible",
     inquire: "Solicitar costo",
+    filterAll: "Todas",
+    filterMerch: "Tienda física",
+    merchKicker: "Tienda física · Casa Cauduro",
+    merchTitle: "En nuestra tienda física podrás encontrar nuestros productos",
+    merchLead:
+      "Bolsas tote, libretas, imanes y postales con la obra de Rafael Cauduro, disponibles en la Casa Cauduro durante tu visita guiada.",
     stripeMissing:
       "La compra en línea no está disponible por ahora. Escríbenos a tienda@cauduro.com.",
   },
   contacto: {
     title: "Contacto",
+    heroLead:
+      "Para colaboraciones, dudas o adquirir obra. Escríbenos y pronto estaremos en contacto contigo.",
     intro:
-      "Para eventos privados, visitas guiadas, investigación, colaboraciones o compra de obra, completa el formulario.",
+      "Para eventos privados, visitas guiadas, investigación, colaboraciones, compra de obra, dudas o comentarios completa el formulario y nuestro equipo te responderá a la brevedad.",
+    formTitle: "Envíanos un mensaje",
     name: "Nombre",
-    email: "Correo",
+    email: "Correo electrónico",
+    phone: "Teléfono",
+    subject: "Asunto",
     message: "Mensaje",
-    send: "Envíanos un mensaje",
+    send: "Enviar mensaje",
     sent: "Mensaje enviado.",
     error: "No se pudo enviar. Escribe a estudio@cauduro.com.",
+    consent: "Al enviar aceptas ser contactado por Casa Estudio Rafael Cauduro.",
+    sideTitle: "Datos de contacto",
+    phoneLabel: "Teléfono / WhatsApp",
+    call: "Llamar",
+    whatsapp: "WhatsApp",
+    emailLabel: "Correo general del estudio",
+    addressLabel: "Estudio",
+    address: "Cuernavaca, Morelos, México",
   },
   legal: {
-    terms: "Términos",
-    privacy: "Privacidad",
+    terms: "Términos y condiciones",
+    privacy: "Aviso de privacidad",
   },
   common: {
     year: "Año",

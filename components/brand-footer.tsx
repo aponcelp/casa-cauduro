@@ -50,7 +50,13 @@ export function BrandFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="r-foot-b">
-        <span>{t.footer.rights}</span>
+        <span>
+          {t.footer.rights}
+          {" · "}
+          <Link href={publicPath(locale, "/terminos")}>{t.legal.terms}</Link>
+          {" · "}
+          <Link href={publicPath(locale, "/privacidad")}>{t.legal.privacy}</Link>
+        </span>
         <div className="soc">
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
             Instagram

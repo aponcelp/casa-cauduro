@@ -21,9 +21,12 @@ export type ContentFrontmatter = {
   disponible?: boolean;
   imagen?: string;
   categoria?: string;
+  serie?: string;
   starts?: string;
   ends?: string;
   venue?: string;
+  hours?: string;
+  dates_label?: string;
 };
 
 export type ContentDoc = {
@@ -78,6 +81,9 @@ export function readDoc(
       disponible: data.disponible,
       imagen: data.imagen,
       categoria: data.categoria,
+      serie: data.serie,
+      hours: data.hours,
+      dates_label: data.dates_label,
       starts: data.starts,
       ends: data.ends,
       venue: data.venue,

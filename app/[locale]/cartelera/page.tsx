@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { MediaFrame } from "@/components/media-frame";
-import { PageShell } from "@/components/page-shell";
+import { BrandShell } from "@/components/brand-shell";
 import { listDocs } from "@/lib/content";
 import { getDictionary } from "@/lib/i18n";
 import { parseLocale, publicPath } from "@/lib/locale";
@@ -15,42 +14,85 @@ export default async function CarteleraPage({
   const shows = listDocs("cartelera", locale);
 
   return (
-    <PageShell locale={locale} path="/cartelera" active="cartelera">
-      <h1 className="font-serif text-4xl sm:text-5xl">{t.cartelera.title}</h1>
-      <p className="mt-4 max-w-2xl text-[#3f3b35]">{t.cartelera.intro}</p>
-      <ul className="mt-12 grid gap-10 lg:grid-cols-2">
+    <BrandShell locale={locale} path="/cartelera" active="cartelera">
+      <div className="ce-crumb">
+        <Link href={publicPath(locale, "/")}>
+          {locale === "en" ? "Home" : "Inicio"}
+        </Link>
+        &nbsp;·&nbsp;
+        <Link href={publicPath(locale, "/casa")}>
+          {locale === "en" ? "Visit" : "Visita"}
+        </Link>
+        &nbsp;·&nbsp; <b>{t.cartelera.title}</b>
+      </div>
+
+      <div className="r-sec" style={{ paddingTop: 48, paddingBottom: 24 }}>
+        <div className="r-sh" style={{ borderBottom: "none", marginBottom: 8 }}>
+          <div>
+            <h2 style={{ fontSize: 56 }}>{t.cartelera.title}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding: "0 44px 88px", display: "grid", gap: 28 }}>
         {shows.map((show) => (
-          <li key={show.slug}>
-            <Link
-              href={publicPath(locale, `/cartelera/${show.slug}`)}
-              className="group block"
+          <div className="au-now" key={show.slug}>
+            <a
+              href={show.frontmatter.imagen ?? "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "block",
+                background: "#2a2a2b",
+                minHeight: 440,
+              }}
             >
               {show.frontmatter.imagen ? (
-                <MediaFrame
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
                   src={show.frontmatter.imagen}
                   alt={show.frontmatter.title}
-                  className="transition duration-500 group-hover:opacity-90"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    display: "block",
+                  }}
                 />
               ) : null}
-              <p className="mt-4 text-xs tracking-[0.2em] uppercase text-[#8c3b2a]">
-                {t.cartelera.current}
+            </a>
+            <div className="au-now-t">
+              <p className="au-nowtag">
+                <span className="dot" /> {t.cartelera.current}
               </p>
-              <h2 className="mt-2 font-serif text-3xl">
-                {show.frontmatter.title}
-              </h2>
-              <p className="mt-2 text-sm text-[#5c574f]">
-                {[
-                  show.frontmatter.venue,
-                  show.frontmatter.starts,
-                  show.frontmatter.ends,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            </Link>
-          </li>
+              <h3>{show.frontmatter.title}</h3>
+              <p className="ven">{show.body}</p>
+              <div className="au-nowmeta">
+                <div>
+                  <p className="k">{locale === "en" ? "Dates" : "Fechas"}</p>
+                  <b>
+                    {show.frontmatter.dates_label ??
+                      [show.frontmatter.starts, show.frontmatter.ends]
+                        .filter(Boolean)
+                        .join(" – ")}
+                  </b>
+                </div>
+                <div>
+                  <p className="k">{locale === "en" ? "Hours" : "Horario"}</p>
+                  <b>{show.frontmatter.hours ?? "—"}</b>
+                </div>
+                <div>
+                  <p className="k">{locale === "en" ? "Venue" : "Sede"}</p>
+                  <b>{show.frontmatter.venue ?? "—"}</b>
+                </div>
+              </div>
+              <Link href={publicPath(locale, `/cartelera/${show.slug}`)}>
+                {t.common.more}
+              </Link>
+            </div>
+          </div>
         ))}
-      </ul>
-    </PageShell>
+      </div>
+    </BrandShell>
   );
 }
