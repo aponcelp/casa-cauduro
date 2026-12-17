@@ -33,9 +33,10 @@ export function BrandHeader({
             className="r-logo"
             src="/media/logo_cauduro_t.png"
             alt={t.siteName}
-            width={160}
-            height={64}
+            width={208}
+            height={52}
             priority
+            style={{ height: 52, width: "auto" }}
           />
         </Link>
         <div className="r-menu">
@@ -52,7 +53,7 @@ export function BrandHeader({
           </div>
           <div className="r-mi">
             <Link
-              href={publicPath(locale, "/")}
+              href={publicPath(locale, "/obra")}
               className={active === "obra" ? "on" : undefined}
             >
               {t.nav.obra}
@@ -106,7 +107,7 @@ export function BrandHeader({
             {autor}
           </Link>
           <Link
-            href={publicPath(locale, "/")}
+            href={publicPath(locale, "/obra")}
             className={active === "obra" ? "on" : undefined}
           >
             {t.nav.obra}

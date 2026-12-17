@@ -7,11 +7,13 @@ export function VisitPayButton({
   label,
   disabledLabel,
   configured,
+  quantity = 1,
 }: {
   locale: string;
   label: string;
   disabledLabel: string;
   configured: boolean;
+  quantity?: number;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -35,6 +37,7 @@ export function VisitPayButton({
           slug: "visita-guiada",
           locale,
           kind: "visita",
+          quantity,
         }),
       });
       const data = (await response.json()) as { url?: string; error?: string };

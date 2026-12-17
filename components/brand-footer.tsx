@@ -46,11 +46,17 @@ export function BrandFooter({ locale }: { locale: Locale }) {
           <Link href={publicPath(locale, "/casa")}>Casa Cauduro</Link>
           <Link href={publicPath(locale, "/tienda")}>{t.nav.tienda}</Link>
           <Link href={publicPath(locale, "/contacto")}>{t.nav.contacto}</Link>
-          <Link href={publicPath(locale, "/casa")}>{t.casa.cta}</Link>
+          <Link href={publicPath(locale, "/casa#book")}>{t.casa.cta}</Link>
         </div>
       </div>
       <div className="r-foot-b">
-        <span>{t.footer.rights}</span>
+        <span>
+          {t.footer.rights}
+          {" · "}
+          <Link href={publicPath(locale, "/terminos")}>{t.legal.terms}</Link>
+          {" · "}
+          <Link href={publicPath(locale, "/privacidad")}>{t.legal.privacy}</Link>
+        </span>
         <div className="soc">
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
             Instagram

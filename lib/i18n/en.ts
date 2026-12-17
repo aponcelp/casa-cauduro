@@ -53,25 +53,41 @@ export const en = {
     switchTo: "Español",
   },
   home: {
-    kicker: "RAFAEL CAUDURO · 1950–2022",
-    title: "Work and technique",
-    hook: "Mexican painter and muralist. Explore some of the themes he addressed in his work and the techniques he pioneered throughout his career.",
-    lead: "Rafael Cauduro (Mexico City, 1950) spent more than four decades painting walls, train cars, façades and bodies marked by time. Working in mixed techniques, many of his own invention, as well as glass and bronze, he built surfaces that imitate damp, rust and wear: what he called an \"understandable lie\", paraphrasing Kundera. His public work includes murals in the Insurgentes Metro station (1990), the Supreme Court of Justice of the Nation (2009) and the Edificio Cauduro (2014).",
+    kicker: "Mexican artist and muralist · 1950–2022",
+    title: "Rafael Cauduro",
+    hook: "Through the decay of matter, his painting builds a reflection on society, power and memory.",
+    hookLine2: "Making the passage of time visible.",
+    lead: "Rafael Cauduro (Mexico City, 1950–2022) spent more than four decades painting walls, train cars, façades and bodies marked by time. Working in mixed techniques, many of his own invention, as well as glass and bronze, he built surfaces that imitate damp, rust and wear: what he called an «understandable lie», paraphrasing Kundera.",
+    lead2:
+      "Behind those surfaces is a critical gaze on his time. His work addresses state injustice and violence —the Supreme Court mural cycle exposes torture, kidnapping, prison and repression—, migration and borders, religion and its images —Christs, altarpieces and angels out of place—, death —tzompantlis, skulls and ruins— and disability, to which he dedicated the Prótesis series. Heir to political caricature, he also portrayed Mexico City: its decay, visual noise and the anonymity of those who inhabit it.",
+    lead3:
+      "His public work includes murals in the Insurgentes Metro station (1990), the Supreme Court of Justice of the Nation (2009) and the Edificio Cauduro (2014).",
     quote: "“I paint lies.”",
     ctaVisita: "Book your visit",
     ctaObra: "See his work",
+    ctaCasa: "Visit the house",
+    ctaCasaFull: "Visit Casa Cauduro",
+    ctaAutor: "Meet the artist →",
     ctaCartelera: "On view",
+    sectionDeSuObra: "From his work",
+    seeAllObra: "See all work →",
     sectionObra: "The Work",
     sectionVisitaObra: "Visit the Work",
     sectionCasa: "Casa Cauduro",
     sectionCartelera: "On view",
+    casaLead:
+      "Casa Cauduro preserves the space where the artist lived, worked and shaped his pictorial universe. Today it opens its doors to share that experience.",
     visitaObraLead:
-      "Discover the space where Rafael Cauduro lived and painted in Cuernavaca. A guided tour of the studio, gardens and work areas.",
+      "Discover the space where Rafael Cauduro lived and painted in Cuernavaca. A guided tour of the studio, gardens and house of Rafael Cauduro.",
     muralesNote: "Murals that can be visited in Mexico City.",
     seeAllShows: "See all exhibitions →",
   },
   obra: {
-    title: "The Work",
+    kicker: "RAFAEL CAUDURO · 1950–2022",
+    title: "Work and technique",
+    hook: "Mexican painter and muralist. Explore some of the themes he addressed in his work and the techniques he pioneered throughout his career.",
+    sectionObra: "The Work",
+    sectionVisitaObra: "Visit the Work",
     intro:
       "Murals, large format, glass, drawing, giclées and sculpture. What is gathered here is only a sample of his production.",
     categories: {
@@ -86,8 +102,9 @@ export const en = {
   },
   casa: {
     title: "Casa Cauduro",
+    introTitle: "The house where Cauduro lived and created",
     intro:
-      "Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael Cauduro spent his last years and the workshop where he worked on pieces such as the panels of the Condominio mural.",
+      "Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael Cauduro spent his last years and, at the same time, the workshop where he worked on pieces such as the panels of the Condominio mural.",
     cta: "Book your visit",
   },
   visita: {
@@ -98,8 +115,14 @@ export const en = {
       "Online scheduling will be available shortly. Meanwhile, contact us on WhatsApp.",
     whatsapp: "Contact us on WhatsApp",
     book: "Book your guided tour",
-    priceLabel: "Visit price",
-    payCta: "Pay and schedule",
+    bookLead:
+      "Choose the number of guests, accept the terms and pay to unlock the calendar.",
+    priceLabel: "Price per person",
+    peopleLabel: "Guests",
+    totalLabel: "Total",
+    stepPeople: "1 · Guests and payment",
+    stepSchedule: "2 · Date and time",
+    payCta: "Pay and confirm visit",
     payLocked:
       "Online payment unlocks the calendar. You cannot pick a time slot until you pay.",
     unlocked: "Payment received. Choose your time below.",
@@ -108,36 +131,60 @@ export const en = {
       "We could not confirm payment. If your card was charged, contact us on WhatsApp.",
     stripeMissing:
       "Online payment is unavailable right now. Contact us on WhatsApp to book.",
+    tcLabel:
+      "I have read and accept the Visit Terms and Conditions and the Privacy Notice of Casa Cauduro.",
+    tcWarn:
+      "Accept the Terms and Conditions and Privacy Notice to continue.",
   },
   cartelera: {
-    title: "On view",
-    intro: "Shows and dates.",
+    title: "Exhibitions",
+    intro: "",
     current: "Current exhibition",
+    crumb: "Home · Visit · Exhibitions",
   },
   tienda: {
     title: "Shop",
     intro:
-      "Limited-edition giclées and objects with the maestro’s work. Buy opens Stripe Checkout. Unique works are inquiry-only.",
+      "Each original work is priced individually. Available in different scales. Write to us for price and availability; our team will contact you shortly.",
     buy: "Buy",
     unavailable: "Unavailable",
     inquire: "Request price",
+    filterAll: "All",
+    filterMerch: "Physical shop",
+    merchKicker: "Physical shop · Casa Cauduro",
+    merchTitle: "In our physical shop you will find our products",
+    merchLead:
+      "Tote bags, notebooks, magnets and postcards with Rafael Cauduro’s work, available at Casa Cauduro during your guided visit.",
     stripeMissing:
       "Online purchase is unavailable right now. Email tienda@cauduro.com.",
   },
   contacto: {
     title: "Contact",
+    heroLead:
+      "For collaborations, questions or acquiring work. Write to us and we will be in touch soon.",
     intro:
-      "For private events, guided visits, research, collaborations or acquiring work, send a message.",
+      "For private events, guided visits, research, collaborations, acquiring work, questions or comments, complete the form and our team will reply shortly.",
+    formTitle: "Send us a message",
     name: "Name",
     email: "Email",
+    phone: "Phone",
+    subject: "Subject",
     message: "Message",
-    send: "Send us a message",
+    send: "Send message",
     sent: "Message sent.",
     error: "Could not send. Write to estudio@cauduro.com.",
+    consent: "By sending you agree to be contacted by Casa Estudio Rafael Cauduro.",
+    sideTitle: "Contact details",
+    phoneLabel: "Phone / WhatsApp",
+    call: "Call",
+    whatsapp: "WhatsApp",
+    emailLabel: "Studio email",
+    addressLabel: "Studio",
+    address: "Cuernavaca, Morelos, Mexico",
   },
   legal: {
-    terms: "Terms",
-    privacy: "Privacy",
+    terms: "Terms and conditions",
+    privacy: "Privacy notice",
   },
   common: {
     year: "Year",

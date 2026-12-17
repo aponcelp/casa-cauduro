@@ -81,6 +81,35 @@ export const CATEGORY_MOSAIC: Record<ObraCategory, string[]> = {
   ],
 };
 
+/** 1a Home hero — 6 slides, 6s each (cyc6). */
+export const HOME_PAGE_HERO_IMAGES = [
+  {
+    src: "/media/obra_min_sodoma_y_gomorra.jpg",
+    alt: "Sodoma y Gomorra, 1985",
+  },
+  {
+    src: "/media/obra_min_angeles_de_la_conciencia.jpg",
+    alt: "Ángeles de la conciencia, 1995",
+  },
+  {
+    src: "/media/obra_min_historia_en_el_cabus.jpg",
+    alt: "Historia en el cabús, 1993",
+  },
+  {
+    src: "/media/obra_min_serie_discapacitados.jpg",
+    alt: "Serie Prótesis, 2012",
+  },
+  {
+    src: "/media/obra_min_trascabo_con_2_mujeres.jpg",
+    alt: "Trascabo con 2 mujeres, 2006",
+  },
+  {
+    src: "/media/obra_min_un_alma_en_angustia.jpg",
+    alt: "Un alma en angustia, 2012",
+  },
+];
+
+/** 3a Obra landing hero — 8 slides (cyc8). */
 export const HOME_HERO_IMAGES = [
   {
     src: "/media/obra_min_historia_en_el_cabus.jpg",
@@ -113,6 +142,21 @@ export const HOME_HERO_IMAGES = [
   {
     src: "/media/obra_min_angeles_de_la_conciencia.jpg",
     alt: "Ángeles de la conciencia, 1995",
+  },
+];
+
+export const CONTACT_HERO_IMAGES = [
+  {
+    src: "/media/obra_min_fiesta_dia_de_muertos.jpg",
+    alt: "Fiesta del día de muertos",
+  },
+  {
+    src: "/media/obra_min_un_alma_en_angustia.jpg",
+    alt: "Un alma en angustia",
+  },
+  {
+    src: "/media/obra_min_sodoma_y_gomorra.jpg",
+    alt: "Sodoma y Gomorra",
   },
 ];
 

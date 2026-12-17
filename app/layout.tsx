@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Casa Cauduro",
   },
   description:
-    "Casa-museo en Cuernavaca. Visitas prepagadas, obra y una tienda pequeña.",
+    "Casa Estudio Rafael Cauduro en Cuernavaca: obra, visitas guiadas, cartelera y tienda.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
