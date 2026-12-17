@@ -19,10 +19,21 @@ import {
   SCJN_GALLERY,
   VIDRIO_GALLERY,
 } from "@/lib/design/categories";
+import {
+  CONDOMINIO_COPY,
+  METRO_COPY,
+  OLEO_INTRO,
+  SCJN_COPY,
+  type LocaleCopy,
+} from "@/lib/design/mural-copy";
 import { listDocs } from "@/lib/content";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 import { publicPath } from "@/lib/locale";
+
+function loc(copy: LocaleCopy, locale: Locale) {
+  return locale === "en" ? copy.en : copy.es;
+}
 
 function Crumb({
   locale,
@@ -113,31 +124,18 @@ export function ObraCategoryPage({
               lessLabel={less}
               summary={
                 <>
-                  <p className="n">
-                    {locale === "en"
-                      ? "Mexico City · 2011 – 2014 · Condominio"
-                      : "Ciudad de México · 2011 – 2014 · Condominio"}
-                  </p>
-                  <h3>Edificio Cauduro</h3>
-                  <p>
-                    {locale === "en"
-                      ? "The mural that inhabits his own building at Av. Veracruz 62, Roma Norte, Mexico City."
-                      : "El mural que habita su propio edificio en Av. Veracruz 62, colonia Roma Norte, Ciudad de México."}
-                  </p>
+                  <p className="n">{loc(CONDOMINIO_COPY.date, locale)}</p>
+                  <h3>{loc(CONDOMINIO_COPY.title, locale)}</h3>
+                  <p>{loc(CONDOMINIO_COPY.summary, locale)}</p>
                 </>
               }
               more={
                 <div>
-                  <p style={{ marginTop: 14 }}>
-                    {locale === "en"
-                      ? "Promoted by Antonio Cordero and built with architect Antonio Farré, Condominio occupies a façade of about 8 × 15 meters. Oils and acrylics adhere to canvas and stretchers to build, at monumental scale, scenes of everyday life in an apartment building."
-                      : "Promovido por Antonio Cordero y levantado con el arquitecto Antonio Farré, Condominio ocupa una fachada de aproximadamente 8 × 15 metros. Óleos y acrílicos se adhieren a la tela y a los bastidores para construir, a escala monumental, escenas de la vida cotidiana de un edificio de departamentos."}
-                  </p>
-                  <p style={{ marginTop: 14 }}>
-                    {locale === "en"
-                      ? "Because La Tallera in Cuernavaca was no longer available, Cauduro adapted the garage of his house — today’s Casa Cauduro — as a workshop for the panels, later moved to Mexico City."
-                      : "Como la Tallera de Cuernavaca ya no estaba disponible, Cauduro adaptó el garaje de su casa, hoy Casa Cauduro, como taller para trabajar los paneles, que después se trasladaron a la Ciudad de México."}
-                  </p>
+                  {CONDOMINIO_COPY.more.map((p) => (
+                    <p key={p.es.slice(0, 40)} style={{ marginTop: 14 }}>
+                      {loc(p, locale)}
+                    </p>
+                  ))}
                 </div>
               }
             />
@@ -150,30 +148,18 @@ export function ObraCategoryPage({
               lessLabel={less}
               summary={
                 <>
-                  <p className="n">
-                    {locale === "en"
-                      ? "Mexico City · 2006 – 2009"
-                      : "Ciudad de México · 2006 – 2009"}
-                  </p>
-                  <h3>
-                    {locale === "en"
-                      ? "Supreme Court of Justice — A cry for justice. The seven major crimes"
-                      : "Suprema Corte de Justicia — Un clamor por la justicia. Los siete crímenes mayores"}
-                  </h3>
-                  <p>
-                    {locale === "en"
-                      ? "Mural cycle in the southwest stairwell — the justices’ stair — of Mexico’s Supreme Court."
-                      : "Ciclo mural en el cubo de escaleras suroeste —la escalera de los ministros— de la Suprema Corte de Justicia de la Nación."}
-                  </p>
+                  <p className="n">{loc(SCJN_COPY.date, locale)}</p>
+                  <h3>{loc(SCJN_COPY.title, locale)}</h3>
+                  <p>{loc(SCJN_COPY.summary, locale)}</p>
                 </>
               }
               more={
                 <div>
-                  <p style={{ marginTop: 14 }}>
-                    {locale === "en"
-                      ? "Seven scenes address seven crimes, preceded by an Introito and a Tzompantli of 238 skulls. With forced perspectives, the walls seem to crack and bear down on the viewer."
-                      : "Siete escenas abordan siete delitos, precedidos por un Introito y un Tzompantli de 238 cráneos. Con perspectivas forzadas, los muros parecen agrietarse y venirse encima del espectador."}
-                  </p>
+                  {SCJN_COPY.more.map((p) => (
+                    <p key={p.es.slice(0, 40)} style={{ marginTop: 14 }}>
+                      {loc(p, locale)}
+                    </p>
+                  ))}
                 </div>
               }
             />
@@ -186,30 +172,18 @@ export function ObraCategoryPage({
               lessLabel={less}
               summary={
                 <>
-                  <p className="n">
-                    {locale === "en"
-                      ? "Mexico City · 1990"
-                      : "Ciudad de México · 1990"}
-                  </p>
-                  <h3>
-                    {locale === "en"
-                      ? "Metro Insurgentes — Underground scenarios"
-                      : "Metro Insurgentes — Escenarios subterráneos"}
-                  </h3>
-                  <p>
-                    {locale === "en"
-                      ? "Murals for Insurgentes station of the Mexico City Metro, made with Carla Hernández."
-                      : "Murales para la estación Insurgentes del Metro de la Ciudad de México, realizados con Carla Hernández."}
-                  </p>
+                  <p className="n">{loc(METRO_COPY.date, locale)}</p>
+                  <h3>{loc(METRO_COPY.title, locale)}</h3>
+                  <p>{loc(METRO_COPY.summary, locale)}</p>
                 </>
               }
               more={
                 <div>
-                  <p style={{ marginTop: 14 }}>
-                    {locale === "en"
-                      ? "A public gallery beneath the city, where the capital’s platform converses with those of Paris and London. With hyperrealist techniques, the walls imitate damp, wear and the passage of time."
-                      : "Una galería pública bajo la ciudad, donde el andén capitalino dialoga con los de París y Londres. Con técnicas de hiperrealismo, los muros simulan humedad, desgaste y el paso del tiempo."}
-                  </p>
+                  {METRO_COPY.more.map((p) => (
+                    <p key={p.es.slice(0, 40)} style={{ marginTop: 14 }}>
+                      {loc(p, locale)}
+                    </p>
+                  ))}
                 </div>
               }
             />
@@ -280,16 +254,15 @@ export function ObraCategoryPage({
         <div className="au-tec" style={{ paddingTop: 56 }}>
           <div className="au-tblock">
             <div className="au-thead">
-              <h3>
-                {locale === "en"
-                  ? "Reality, intensified"
-                  : "La realidad, intensificada"}
-              </h3>
-              <p>
-                {locale === "en"
-                  ? "Mixed techniques on canvas, many developed by Cauduro himself, taken to the extreme of detail. In series such as Ángeles, Sodoma y Gomorra and Trenes, the everyday is transfigured into a reality more intense than the real."
-                  : "Técnicas mixtas sobre tela, muchas de ellas desarrolladas por el propio Cauduro, llevadas al extremo del detalle. En series como Ángeles, Sodoma y Gomorra y Trenes, lo cotidiano se transfigura en una realidad más intensa que la real."}
-              </p>
+              <h3>{loc(OLEO_INTRO.title, locale)}</h3>
+              {OLEO_INTRO.paragraphs.map((p, i) => (
+                <p
+                  key={p.es.slice(0, 40)}
+                  style={i === 0 ? undefined : { marginTop: 14 }}
+                >
+                  {loc(p, locale)}
+                </p>
+              ))}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
               {OLEO_SERIES.map((series) => (

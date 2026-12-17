@@ -76,7 +76,7 @@ export function VisitBookingClient({
   const [people, setPeople] = useState(2);
   const [tcOk, setTcOk] = useState(false);
   const [tcWarn, setTcWarn] = useState(false);
-  const unit = price ?? 500;
+  const unit = price ?? 450;
   const total = useMemo(() => unit * people, [unit, people]);
 
   return (

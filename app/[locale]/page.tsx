@@ -67,11 +67,11 @@ export default async function HomePage({
             <span style={{ letterSpacing: "0.34px" }}>{t.home.hookLine2}</span>
           </p>
           <div className="r-hbtns">
-            <Link className="r-hb1" href={publicPath(locale, "/obra")}>
-              {t.home.ctaObra}
-            </Link>
-            <Link className="r-hb2" href={publicPath(locale, "/casa")}>
+            <Link className="r-hb1" href={publicPath(locale, "/casa#book")}>
               {t.home.ctaCasa}
+            </Link>
+            <Link className="r-hb2" href={publicPath(locale, "/obra")}>
+              {t.home.ctaObra}
             </Link>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default async function HomePage({
           <p>{t.home.casaLead}</p>
           <Link
             className="r-btn"
-            href={publicPath(locale, "/casa")}
+            href={publicPath(locale, "/casa#book")}
             style={{ color: "#141110", background: "#e9c7a0" }}
           >
             {t.home.ctaCasaFull}

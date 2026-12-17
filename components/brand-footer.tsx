@@ -46,7 +46,7 @@ export function BrandFooter({ locale }: { locale: Locale }) {
           <Link href={publicPath(locale, "/casa")}>Casa Cauduro</Link>
           <Link href={publicPath(locale, "/tienda")}>{t.nav.tienda}</Link>
           <Link href={publicPath(locale, "/contacto")}>{t.nav.contacto}</Link>
-          <Link href={publicPath(locale, "/casa")}>{t.casa.cta}</Link>
+          <Link href={publicPath(locale, "/casa#book")}>{t.casa.cta}</Link>
         </div>
       </div>
       <div className="r-foot-b">

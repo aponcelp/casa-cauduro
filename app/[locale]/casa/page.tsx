@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { BrandShell } from "@/components/brand-shell";
 import { HeroCycle } from "@/components/hero-cycle";
+import { LightboxGallery } from "@/components/lightbox-gallery";
 import { VisitBookingSection } from "@/components/visit-booking-server";
 import { VISIT_HERO_IMAGES } from "@/lib/design/categories";
-import { listDocs } from "@/lib/content";
+import { CASA_GALLERY } from "@/lib/design/mural-copy";
 import { getDictionary } from "@/lib/i18n";
 import { parseLocale, publicPath } from "@/lib/locale";
 
@@ -16,7 +17,6 @@ export default async function CasaVisitPage({
 }) {
   const locale = parseLocale((await params).locale);
   const t = getDictionary(locale);
-  const rooms = listDocs("casa", locale).slice(0, 8);
 
   return (
     <BrandShell locale={locale} path="/casa" active="visita">
@@ -88,20 +88,14 @@ export default async function CasaVisitPage({
             <h2>{locale === "en" ? "The space" : "El espacio"}</h2>
           </div>
         </div>
-        <div className="ce-gg">
-          {rooms.map((room, i) =>
-            room.frontmatter.imagen ? (
-              <div
-                key={room.slug}
-                className={`phr img ${i === 0 ? "a" : i === 1 ? "b" : ""}`}
-                style={{ backgroundImage: `url(${room.frontmatter.imagen})` }}
-                data-l={room.frontmatter.title}
-                role="img"
-                aria-label={room.frontmatter.title}
-              />
-            ) : null,
-          )}
-        </div>
+        <LightboxGallery
+          items={CASA_GALLERY.map((g) => ({
+            t: locale === "en" ? g.tEn : g.t,
+            src: g.src,
+          }))}
+          columns={4}
+          aspect="4/3"
+        />
       </div>
 
       <div className="ce-info">

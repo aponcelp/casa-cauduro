@@ -76,7 +76,7 @@ export default async function ObraIndexPage({
             <p>{t.home.visitaObraLead}</p>
             <Link
               className="r-btn"
-              href={publicPath(locale, "/casa")}
+              href={publicPath(locale, "/casa#book")}
               style={{ color: "#141110", background: "#e9c7a0" }}
             >
               {t.home.ctaVisita}
