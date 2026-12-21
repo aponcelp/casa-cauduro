@@ -4,9 +4,27 @@ import { HeroCycle } from "@/components/hero-cycle";
 import { LightboxGallery } from "@/components/lightbox-gallery";
 import { VisitBookingSection } from "@/components/visit-booking-server";
 import { VISIT_HERO_IMAGES } from "@/lib/design/categories";
+import { CASA_INTRO } from "@/lib/design/category-copy";
 import { CASA_GALLERY } from "@/lib/design/mural-copy";
+import type { LocaleCopy } from "@/lib/design/mural-copy";
 import { getDictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/locale";
 import { parseLocale, publicPath } from "@/lib/locale";
+
+function loc(copy: LocaleCopy, locale: Locale) {
+  return locale === "en" ? copy.en : copy.es;
+}
+
+function withEmphasis(text: string) {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") ? (
+      <i key={i}>{part.slice(1, -1)}</i>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  );
+}
 
 export default async function CasaVisitPage({
   params,
@@ -38,43 +56,10 @@ export default async function CasaVisitPage({
 
       <div className="ce-intro">
         <div>
-          <h2>{t.casa.introTitle}</h2>
-          <p>
-            {locale === "en" ? (
-              <>
-                Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael
-                Cauduro spent his last years and, at the same time, the workshop
-                where he worked on pieces such as the panels of the mural{" "}
-                <i>Condominio</i>.
-              </>
-            ) : (
-              <>
-                La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael
-                Cauduro vivió sus últimos años y, a la vez, el taller donde
-                trabajó obras como los paneles del mural <i>Condominio</i>.
-              </>
-            )}
-          </p>
-          <p>
-            {locale === "en"
-              ? "During your visit you’ll walk through the rooms and gardens of the house and the corners of the studio where his creations were born: you’ll learn about his artistic process and discover details of his legacy, from original sketches to the techniques that defined his career."
-              : "Durante tu visita recorrerás las habitaciones y los jardines de la casa, además de los rincones del estudio donde nacieron sus creaciones: conocerás su proceso artístico y descubrirás detalles de su legado, desde los bocetos originales hasta las técnicas que marcaron su trayectoria."}
-          </p>
-          <p>
-            {locale === "en" ? (
-              <>
-                «Entering Rafael Cauduro’s house is (…) more than accessing his
-                work and being absorbed by it: it is <i>being</i> part of it.» —
-                Gerardo Kleinburg, <i>Aquí estubo Cauduro</i>.
-              </>
-            ) : (
-              <>
-                «Entrar a la casa de Rafael Cauduro es (…) más que acceder a su
-                obra y verse absorbido por ella: es <i>ser</i> parte de ella.» —
-                Gerardo Kleinburg, <i>Aquí estubo Cauduro</i>.
-              </>
-            )}
-          </p>
+          <h2>{loc(CASA_INTRO.title, locale)}</h2>
+          {CASA_INTRO.paragraphs.map((p) => (
+            <p key={p.es.slice(0, 48)}>{withEmphasis(loc(p, locale))}</p>
+          ))}
         </div>
         <div
           className="phr img"

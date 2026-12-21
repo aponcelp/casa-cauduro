@@ -104,7 +104,7 @@ export const es = {
     title: "Casa Cauduro",
     introTitle: "La casa donde Cauduro vivió y creó",
     intro:
-      "La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael Cauduro vivió sus últimos años y, a la vez, el taller donde trabajó obras como los paneles del mural Condominio.",
+      "La Casa Cauduro, en Cuernavaca, Morelos, es el hogar donde Rafael Cauduro vivió sus últimos años y, a la vez, el taller donde trabajó obras como los paneles del mural Condominio. Vida y obra convivieron aquí en un mismo espacio.",
     cta: "Agenda tu visita",
   },
   visita: {

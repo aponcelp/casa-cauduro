@@ -20,6 +20,11 @@ import {
   VIDRIO_GALLERY,
 } from "@/lib/design/categories";
 import {
+  DIBUJO_INTRO,
+  ESCULTURA_INTRO,
+  VIDRIO_INTRO,
+} from "@/lib/design/category-copy";
+import {
   CONDOMINIO_COPY,
   METRO_COPY,
   OLEO_INTRO,
@@ -27,12 +32,50 @@ import {
   type LocaleCopy,
 } from "@/lib/design/mural-copy";
 import { listDocs } from "@/lib/content";
-import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 import { publicPath } from "@/lib/locale";
 
 function loc(copy: LocaleCopy, locale: Locale) {
   return locale === "en" ? copy.en : copy.es;
+}
+
+/** Renders *italic* markers from Elena paste / design HTML. */
+function withEmphasis(text: string) {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") ? (
+      <i key={i}>{part.slice(1, -1)}</i>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  );
+}
+
+function IntroParagraphs({
+  paragraphs,
+  locale,
+  justifyFirst = false,
+}: {
+  paragraphs: LocaleCopy[];
+  locale: Locale;
+  justifyFirst?: boolean;
+}) {
+  return (
+    <>
+      {paragraphs.map((p, i) => (
+        <p
+          key={p.es.slice(0, 48)}
+          style={{
+            ...(i === 0 ? undefined : { marginTop: 14 }),
+            ...(justifyFirst && i === 0 ? { textAlign: "justify" } : undefined),
+            ...(i > 0 && justifyFirst ? { textAlign: "justify" } : undefined),
+          }}
+        >
+          {withEmphasis(loc(p, locale))}
+        </p>
+      ))}
+    </>
+  );
 }
 
 function Crumb({
@@ -88,7 +131,6 @@ export function ObraCategoryPage({
   locale: Locale;
   category: ObraCategory;
 }) {
-  const t = getDictionary(locale);
   const meta = CATEGORY_META[category];
   const name = locale === "en" ? meta.en : meta.es;
   const more = locale === "en" ? "Read more" : "Leer más";
@@ -336,16 +378,12 @@ export function ObraCategoryPage({
         <div className="au-tec" style={{ paddingTop: 56 }}>
           <div className="au-tblock">
             <div className="au-thead">
-              <h3>
-                {locale === "en"
-                  ? "Light, transparency and glass powder"
-                  : "Luz, transparencia y polvo de vidrio"}
-              </h3>
-              <p>
-                {locale === "en"
-                  ? "Between 2000 and 2002 Cauduro began working in glass with Narcissus Quagliata at Bullseye Glass in Portland, Oregon, where he was artist in residence in March 2002."
-                  : "Entre 2000 y 2002 Cauduro se inició en el vidrio de la mano de Narcissus Quagliata, en la fábrica Bullseye Glass de Portland, Oregon, donde fue artista residente en marzo de 2002."}
-              </p>
+              <h3>{loc(VIDRIO_INTRO.title, locale)}</h3>
+              <IntroParagraphs
+                paragraphs={VIDRIO_INTRO.paragraphs}
+                locale={locale}
+                justifyFirst
+              />
             </div>
             <LightboxGallery items={VIDRIO_GALLERY} columns={3} />
           </div>
@@ -382,16 +420,12 @@ export function ObraCategoryPage({
         <div className="au-tec" style={{ paddingTop: 56 }}>
           <div className="au-tblock">
             <div className="au-thead">
-              <h3>
-                {locale === "en"
-                  ? "Where the work begins"
-                  : "Donde comienza la obra"}
-              </h3>
-              <p style={{ textAlign: "justify" }}>
-                {locale === "en"
-                  ? "Every work begins in drawing. Cauduro’s sketching shows exceptional command of line from the first construction of the image."
-                  : "Cada obra empieza en el dibujo. El bocetaje de Rafael Cauduro revela un dominio excepcional del dibujo desde la construcción inicial de la imagen."}
-              </p>
+              <h3>{loc(DIBUJO_INTRO.title, locale)}</h3>
+              <IntroParagraphs
+                paragraphs={DIBUJO_INTRO.paragraphs}
+                locale={locale}
+                justifyFirst
+              />
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 56 }}>
               {DIBUJO_SETS.map((set) => (
@@ -511,16 +545,11 @@ export function ObraCategoryPage({
       <div className="au-tec" style={{ paddingTop: 56 }}>
         <div className="au-tblock">
           <div className="au-thead">
-            <h3>
-              {locale === "en"
-                ? "Volume in Cauduro’s work"
-                : "El volumen en la obra de Cauduro"}
-            </h3>
-            <p>
-              {locale === "en"
-                ? "Pieces where the human figure and its paradoxes leave the plane to occupy space, with the same illusionism as his painting. Casa Cauduro holds Tzompantli (1996, bronze) and El Mártir (2004), as well as El retablo de los éxtasis (1994)."
-                : "Piezas donde la figura humana y sus paradojas abandonan el plano para ocupar el espacio, con el mismo ilusionismo de su pintura. En la Casa Cauduro se conservan Tzompantli (1996, bronce) y El Mártir (2004), además de El retablo de los éxtasis (1994)."}
-            </p>
+            <h3>{loc(ESCULTURA_INTRO.title, locale)}</h3>
+            <IntroParagraphs
+              paragraphs={ESCULTURA_INTRO.paragraphs}
+              locale={locale}
+            />
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
             {ESCULTURA_SETS.map((es) => (
