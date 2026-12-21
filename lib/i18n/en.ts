@@ -104,7 +104,7 @@ export const en = {
     title: "Casa Cauduro",
     introTitle: "The house where Cauduro lived and created",
     intro:
-      "Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael Cauduro spent his last years and, at the same time, the workshop where he worked on pieces such as the panels of the Condominio mural.",
+      "Casa Cauduro in Cuernavaca, Morelos, is the home where Rafael Cauduro spent his last years and, at the same time, the workshop where he worked on pieces such as the panels of the Condominio mural. Life and work shared the same space here.",
     cta: "Book your visit",
   },
   visita: {
